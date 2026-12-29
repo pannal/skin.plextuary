@@ -106,6 +106,16 @@ class PlayerProcessInfoTests(unittest.TestCase):
             with self.subTest(state=state):
                 self.assertEqual(plain(variable('AudioOutputVar', state)), expected)
 
+    def test_six_channel_source_speakers(self):
+        for layout, names in [('6.0', 'FL, FR, FC, BC, SL, SR'),
+                              ('hexagonal', 'FL, FR, FC, BL, BR, BC'),
+                              ('6.0(front)', 'FL, FR, FLC, FRC, SL, SR'),
+                              ('5.1', 'FL, FR, FC, LFE, BL, BR'),
+                              ('5.1(side)', 'FL, FR, FC, LFE, SL, SR')]:
+            state = {'videoplayer.audiochannels': '6', 'videoplayer.audiochannellayout': layout}
+            for var in ('AudioLayoutVar', 'AudioChannelsInputVar'):
+                self.assertEqual(variable(var, state), names)
+
     def test_audio_layout_priorities(self):
         state = {'videoplayer.audiochannels': '6'}
         self.assertEqual(variable('AudioLayoutVar', state), 'FL, FR, FC, LFE, SL, SR')
