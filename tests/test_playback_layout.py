@@ -11,10 +11,7 @@ XML = ROOT / 'xml'
 class PlaybackLayout(unittest.TestCase):
     def test_seek_badge(self):
         exp = ET.parse(XML / 'Includes.xml').find("expression[@name='video_audio_6_0']").text
-        self.assertTrue(exp.startswith('Integer.IsEqual(VideoPlayer.AudioChannels,6) + ['))
-        self.assertEqual(exp.split(' + [')[1][:-1].split(' | '), [
-            f'String.IsEqual(VideoPlayer.AudioChannelLayout,{name})'
-            for name in ('6.0', 'hexagonal', '6.0(front)')])
+        self.assertEqual(exp, 'String.IsEqual(VideoPlayer.AudioLayout,6.0)')
         seek = ET.parse(XML / 'DialogSeekBar.xml')
         group, = [g for g in seek.iter('control') if g.findtext('visible') == '$EXP[video_audio_6_0]']
         self.assertEqual(group.findtext('control/label'), '6.0')
