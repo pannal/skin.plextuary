@@ -112,7 +112,7 @@ class PlayerProcessInfoTests(unittest.TestCase):
                               ('6.0(front)', 'FL, FR, FLC, FRC, SL, SR'),
                               ('5.1', 'FL, FR, FC, LFE, BL, BR'),
                               ('5.1(side)', 'FL, FR, FC, LFE, SL, SR')]:
-            state = {'videoplayer.audiochannels': '6', 'videoplayer.audiochannellayout': layout}
+            state = {'videoplayer.audiochannels': '6', **process(audiochannels=names)}
             for var in ('AudioLayoutVar', 'AudioChannelsInputVar'):
                 self.assertEqual(variable(var, state), names)
 
